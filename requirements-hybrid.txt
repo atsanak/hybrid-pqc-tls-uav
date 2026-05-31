@@ -1,0 +1,2 @@
+-r requirements.txt
+oqs>=0.10.0

@@ -1,0 +1,3 @@
+{"timestamp":"2026-05-31T14:00:00Z","vehicle_id":"uav-sim-001","lat":35.1672,"lon":33.3736,"alt_m":118.4,"battery_pct":91.2,"payload":"synthetic-inspection-frame-0001"}
+{"timestamp":"2026-05-31T14:00:01Z","vehicle_id":"uav-sim-001","lat":35.1673,"lon":33.3738,"alt_m":118.9,"battery_pct":91.0,"payload":"synthetic-inspection-frame-0002"}
+{"timestamp":"2026-05-31T14:00:02Z","vehicle_id":"uav-sim-001","lat":35.1674,"lon":33.3741,"alt_m":119.1,"battery_pct":90.8,"payload":"synthetic-inspection-frame-0003"}
