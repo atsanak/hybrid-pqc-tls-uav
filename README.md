@@ -1,5 +1,25 @@
 # Hybrid PQC TLS for UAV Telemetry
 
+> **Public review version.** Representative implementation and sanitized artifact; the full algorithm-sweep and power-telemetry campaign is private. See *Public scope* below.
+
+## What this repo proves
+
+- I can build a **hybrid post-quantum key exchange over TLS 1.3**: ECDH P-256 **+ ML-KEM** for the session key, ECDSA P-256 **+ ML-DSA** for per-header/per-chunk authentication, AES-256-GCM payloads with end-to-end SHA-256 verification.
+- I can make hybrid PQC **correct and checkable**: a run emits machine-verifiable reports (shared-secret match, zero signature/decrypt failures, matching payload hashes).
+- I can target **constrained endpoints** (NVIDIA Jetson Orin) and instrument timing, byte-expansion, and throughput.
+
+## Public scope (read before judging the numbers)
+
+This is a **representative implementation** and **sanitized artifact**; the checked-in payload is synthetic. The public results show **correctness gates** plus a WiFi throughput campaign (≈22.3 MB/s peak at 96 KiB chunks). The **85-pair algorithm sweep** and the finding that the **dual-signature path is ~4× the AES-GCM cost**, quoted on my CV, come from the **full private campaign** with hardware power/RTT telemetry and are **not** restated as public results here.
+
+## Reviewer guide — start here
+
+1. Read **What This Shows** and **Key Verified Results** below, plus [`docs/results_summary.md`](docs/results_summary.md).
+2. Inspect the protocol in [`src/server.py`](src/server.py) / [`src/client.py`](src/client.py) and framing in [`src/helper_functions.py`](src/helper_functions.py).
+3. Optional: run the loopback demo (see **Jetson Orin Run Path**); a pass prints `hybrid verification OK`.
+
+**CV → this repo:** evidence for *"hybrid post-quantum TLS 1.3 on NVIDIA Jetson."* The hybrid protocol and correctness are public; the sweep and the ~4× signature-bottleneck finding are private.
+
 ## Overview
 
 This repository is the sanitized, reviewer-ready version of a UAV communication prototype that adds a hybrid post-quantum security layer on top of TLS 1.3. It keeps the code needed to run and verify the protocol, the architecture explanation, a concise results summary, and synthetic sample data.
