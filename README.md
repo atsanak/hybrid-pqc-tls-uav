@@ -8,6 +8,12 @@ This repository is the sanitized, reviewer-ready version of a UAV communication 
 
 This is a sanitized academic/portfolio version. Proprietary research artifacts, internal documents, and unpublished materials are excluded.
 
+## Quick Technical Review
+
+- Trace the protocol from the [UAV client](src/client.py) to the [ground-station server](src/server.py), with shared framing and verification in [`helper_functions.py`](src/helper_functions.py).
+- Review the [hybrid architecture](docs/architecture.md) and [metrics contract](docs/metrics.md), including liboqs compatibility handling in [`src/crypto_backend/`](src/crypto_backend).
+- Reproduce the safe loopback demo with synthetic [UAV telemetry](sample_data/uav_telemetry_sample.jsonl), then verify its generated artifacts with [`scripts/verify_reports.py`](scripts/verify_reports.py).
+
 ## What This Shows
 
 - TLS 1.3 transport with an application-layer hybrid key exchange.
