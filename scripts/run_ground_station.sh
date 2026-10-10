@@ -9,7 +9,7 @@ HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-12345}"
 KEM="${KEM:-ML-KEM-768}"
 SIG="${SIG:-ML-DSA-44}"
-RUN_ID="${RUN_ID:-ground-station-hybrid}"
+RUN_ID="${RUN_ID:-uav-hybrid-session}"
 MAX_CLIENTS="${MAX_CLIENTS:-1}"
 RESULTS_DIR="${RESULTS_DIR:-${ROOT_DIR}/runtime/results/server}"
 

@@ -11,6 +11,8 @@ Each run writes `verification_report.json` on both endpoints. A run is valid onl
 - `signature_failure_count` is `0`;
 - `decrypt_failure_count` is `0`;
 - client and server payload SHA-256 values match.
+- report roles, schema versions, and run IDs agree;
+- the signed embedded server report matches the saved server report when both are supplied.
 
 Use:
 
@@ -19,6 +21,8 @@ python scripts/verify_reports.py \
   --client runtime/results/client/verification_report.json \
   --server runtime/results/server/verification_report.json
 ```
+
+The two-device launch scripts now use the same default `RUN_ID`. When overriding it, set the same value on both devices. The verifier rejects missing or malformed SHA-256 digests and inconsistent saved/embedded reports; it does not replace cryptographic signature verification performed during the protocol.
 
 ## CSV Outputs
 
